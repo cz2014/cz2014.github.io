@@ -1,0 +1,33 @@
+---
+layout: default
+---
+
+<main class="site-container article-page">
+  <div class="article-topbar">
+    <a class="back-link" href="{{ '/writing/' | relative_url }}" lang="en">&larr; All writing</a>
+    {% if page.alternate_url %}
+    <nav class="language-switch" aria-label="Language">
+      {% if page.lang == 'en' %}
+      <span lang="en" aria-current="true">{{ page.lang_label }}</span>
+      <span class="language-sep" aria-hidden="true">&middot;</span>
+      <a href="{{ page.alternate_url | relative_url }}" lang="{{ page.alternate_lang }}" hreflang="{{ page.alternate_lang }}">{{ page.alternate_label }}</a>
+      {% else %}
+      <a href="{{ page.alternate_url | relative_url }}" lang="{{ page.alternate_lang }}" hreflang="{{ page.alternate_lang }}">{{ page.alternate_label }}</a>
+      <span class="language-sep" aria-hidden="true">&middot;</span>
+      <span lang="{{ page.lang }}" aria-current="true">{{ page.lang_label }}</span>
+      {% endif %}
+    </nav>
+    {% endif %}
+  </div>
+
+  <header class="page-header article-header">
+    <h1>{{ page.title }}</h1>
+    <p class="article-meta">
+      {{ page.author }}<span class="article-meta-sep" aria-hidden="true">&middot;</span><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% if page.lang == 'zh-Hans' %}{{ page.date | date: '%Y' }} 年 {{ page.date | date: '%-m' }} 月 {{ page.date | date: '%-d' }} 日{% else %}{{ page.date | date: '%B %-d, %Y' }}{% endif %}</time>
+    </p>
+  </header>
+
+  <article class="article-prose article-body">
+    {{ content }}
+  </article>
+</main>

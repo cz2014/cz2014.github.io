@@ -1,0 +1,24 @@
+---
+layout: default
+title: Chenmu Zhang - Writing
+description: Essays, notes, and occasional thoughts by Chenmu Zhang.
+---
+
+<main class="site-container content-page writing-page">
+  <header class="page-header">
+    <h1>Writing</h1>
+    <p class="page-intro">Essays, notes, and occasional thoughts.</p>
+  </header>
+  {% assign essays = site.writing | where: 'lang', 'en' | sort: 'date' | reverse %}
+  <div class="writing-list">
+    {% for essay in essays %}
+    <article class="writing-entry">
+      <h2><a href="{{ essay.url | relative_url }}">{{ essay.title }}</a></h2>
+      <p class="writing-meta">
+        <time datetime="{{ essay.date | date: '%Y-%m-%d' }}">{{ essay.date | date: '%B %-d, %Y' }}</time>
+      </p>
+      <p class="writing-description">{{ essay.description }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</main>

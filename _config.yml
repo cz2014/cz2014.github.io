@@ -3,7 +3,19 @@ url: https://www.chenmuzhang.com
 description: Personal website of Chenmu Zhang
 markdown: kramdown
 
+collections:
+  writing:
+    output: true
+
+defaults:
+  - scope:
+      path: ""
+      type: writing
+    values:
+      layout: article
+
 exclude:
+  - tools
   - CLAUDE.md
   - research.md
   - plan.md
